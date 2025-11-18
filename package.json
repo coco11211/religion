@@ -1,0 +1,72 @@
+{
+  "name": "virtual-religion-builder",
+  "version": "1.0.0",
+  "description": "A comprehensive virtual religion builder with gods, rituals, festivals, and doctrine evolution",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:renderer && npm run build:electron && electron-builder",
+    "build:win": "npm run build:renderer && npm run build:electron && electron-builder --win",
+    "build:renderer": "tsc && vite build",
+    "build:electron": "tsc electron/main.ts --outDir dist-electron --module commonjs --target es2020 --esModuleInterop --skipLibCheck",
+    "preview": "vite preview",
+    "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:start": "electron ."
+  },
+  "keywords": [
+    "religion",
+    "world-building",
+    "simulation",
+    "electron"
+  ],
+  "author": "Virtual Religion Builder",
+  "license": "MIT",
+  "devDependencies": {
+    "@rollup/rollup-linux-x64-gnu": "^4.53.2",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8",
+    "wait-on": "^7.2.0"
+  },
+  "optionalDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "date-fns": "^3.0.0",
+    "dexie": "^3.2.4",
+    "framer-motion": "^10.16.16",
+    "lucide-react": "^0.303.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "zustand": "^4.4.7"
+  },
+  "build": {
+    "appId": "com.virtualreligionbuilder.app",
+    "productName": "Virtual Religion Builder",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "public/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
